@@ -1,0 +1,84 @@
+{
+    "nav": {
+        "home": "Home",
+        "tournaments": "Tournaments",
+        "community": "Community",
+        "live": "Live",
+        "store": "Store",
+        "support": "Support",
+        "profile": "Profile",
+        "games": "Games",
+        "trending": "Trending",
+        "more": "More",
+        "login": "Login",
+        "signup": "Sign Up",
+        "logout": "Logout",
+        "dashboard": "Dashboard",
+        "additionalOptions": "Additional Options"
+    },
+    "hero": {
+        "title": "Compete in Esports Tournaments",
+        "description": "Welcome to EsportGate, the premier destination for competitive gaming enthusiasts. Join thousands of players competing in daily tournaments across popular games like League of Legends, Valorant, Counter-Strike, Fortnite, and more. Whether you're a casual gamer looking to test your skills or a professional seeking prize-winning opportunities, our platform provides the perfect battleground for every skill level.",
+        "findTournament": "Find Tournament",
+        "createTournament": "Create Tournament",
+        "selectGame": "Select your game",
+        "global": "Global",
+        "anyPlatform": "Any Platform"
+    },
+    "champion": {
+        "title": "You Are the Champion",
+        "subtitle": "Join the battlefield. Earn your legacy.",
+        "joinButton": "Join the Tournament"
+    },
+    "gameSelection": {
+        "promptSubtext": "Select a game to start finding tournaments.",
+        "selectGame": "Select a game"
+    },
+    "footer": {
+        "tagline": "Ultimate Gaming Platform",
+        "description": "The premier platform for esports tournaments, streaming, community building, and competitive gaming.",
+        "quickLinks": "Quick Links",
+        "company": "Company",
+        "stayUpdated": "Stay Updated",
+        "newsletterText": "Subscribe to our newsletter for the latest updates on tournaments and events.",
+        "emailPlaceholder": "Your email address",
+        "subscribe": "Subscribe",
+        "email": "contact@esportgate.com",
+        "support": "24/7 Support: 1-800-ESPORTS",
+        "copyright": "© 2025 EsportGate. All rights reserved.",
+        "termsOfService": "Terms of Service",
+        "privacyPolicy": "Privacy Policy",
+        "cookiePolicy": "Cookie Policy",
+        "accessibility": "Accessibility",
+        "doNotSell": "Do Not Sell My Personal Information",
+        "links": {
+            "home": "Home",
+            "tournaments": "Tournaments",
+            "streaming": "Streaming",
+            "community": "Community",
+            "store": "Store",
+            "support": "Support",
+            "aboutUs": "About Us",
+            "ourTeam": "Our Team",
+            "careers": "Careers",
+            "pressKit": "Press Kit",
+            "partners": "Partners",
+            "contactUs": "Contact Us"
+        }
+    },
+    "language": {
+        "changeLanguage": "Change Language",
+        "selectLanguage": "Select Language"
+    },
+    "common": {
+        "loading": "Loading...",
+        "error": "An error occurred",
+        "retry": "Retry",
+        "cancel": "Cancel",
+        "save": "Save",
+        "submit": "Submit",
+        "back": "Back",
+        "next": "Next",
+        "close": "Close"
+    }
+}

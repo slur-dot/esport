@@ -1,0 +1,84 @@
+{
+    "nav": {
+        "home": "الرئيسية",
+        "tournaments": "البطولات",
+        "community": "المجتمع",
+        "live": "مباشر",
+        "store": "المتجر",
+        "support": "الدعم",
+        "profile": "الملف الشخصي",
+        "games": "الألعاب",
+        "trending": "الرائج",
+        "more": "المزيد",
+        "login": "تسجيل الدخول",
+        "signup": "إنشاء حساب",
+        "logout": "تسجيل الخروج",
+        "dashboard": "لوحة التحكم",
+        "additionalOptions": "خيارات إضافية"
+    },
+    "hero": {
+        "title": "تنافس في بطولات الرياضات الإلكترونية",
+        "description": "مرحباً بك في EsportGate، الوجهة الأولى لعشاق الألعاب التنافسية. انضم إلى آلاف اللاعبين الذين يتنافسون في بطولات يومية عبر ألعاب شهيرة مثل League of Legends وValorant وCounter-Strike وFortnite والمزيد. سواء كنت لاعباً هاوياً يتطلع لاختبار مهاراته أو محترفاً يسعى للفوز بالجوائز، توفر منصتنا الساحة المثالية لكل المستويات.",
+        "findTournament": "ابحث عن بطولة",
+        "createTournament": "أنشئ بطولة",
+        "selectGame": "اختر لعبتك",
+        "global": "عالمي",
+        "anyPlatform": "أي منصة"
+    },
+    "champion": {
+        "title": "أنت البطل",
+        "subtitle": "انضم إلى ساحة المعركة. اصنع إرثك.",
+        "joinButton": "انضم للبطولة"
+    },
+    "gameSelection": {
+        "promptSubtext": "اختر لعبة للبدء في البحث عن البطولات.",
+        "selectGame": "اختر لعبة"
+    },
+    "footer": {
+        "tagline": "منصة الألعاب المتكاملة",
+        "description": "المنصة الرائدة لبطولات الرياضات الإلكترونية والبث المباشر وبناء المجتمع والألعاب التنافسية.",
+        "quickLinks": "روابط سريعة",
+        "company": "الشركة",
+        "stayUpdated": "ابق على اطلاع",
+        "newsletterText": "اشترك في نشرتنا الإخبارية للحصول على آخر التحديثات حول البطولات والفعاليات.",
+        "emailPlaceholder": "عنوان بريدك الإلكتروني",
+        "subscribe": "اشترك",
+        "email": "contact@esportgate.com",
+        "support": "دعم على مدار الساعة: 1-800-ESPORTS",
+        "copyright": "© 2025 EsportGate. جميع الحقوق محفوظة.",
+        "termsOfService": "شروط الخدمة",
+        "privacyPolicy": "سياسة الخصوصية",
+        "cookiePolicy": "سياسة ملفات تعريف الارتباط",
+        "accessibility": "إمكانية الوصول",
+        "doNotSell": "لا تبيع معلوماتي الشخصية",
+        "links": {
+            "home": "الرئيسية",
+            "tournaments": "البطولات",
+            "streaming": "البث المباشر",
+            "community": "المجتمع",
+            "store": "المتجر",
+            "support": "الدعم",
+            "aboutUs": "من نحن",
+            "ourTeam": "فريقنا",
+            "careers": "الوظائف",
+            "pressKit": "الملف الصحفي",
+            "partners": "الشركاء",
+            "contactUs": "اتصل بنا"
+        }
+    },
+    "language": {
+        "changeLanguage": "تغيير اللغة",
+        "selectLanguage": "اختر اللغة"
+    },
+    "common": {
+        "loading": "جاري التحميل...",
+        "error": "حدث خطأ",
+        "retry": "إعادة المحاولة",
+        "cancel": "إلغاء",
+        "save": "حفظ",
+        "submit": "إرسال",
+        "back": "رجوع",
+        "next": "التالي",
+        "close": "إغلاق"
+    }
+}

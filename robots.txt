@@ -1,0 +1,15 @@
+# Robots.txt for Esports Platform
+# Allow all search engines to crawl the site
+
+User-agent: *
+Allow: /
+
+# Disallow private/admin areas
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /profile/create-tournament/
+Disallow: /profile/tournaments/manage/
+
+# Sitemap location
+Sitemap: https://esportsplatform.com/sitemap.xml

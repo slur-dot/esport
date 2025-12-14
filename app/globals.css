@@ -1,0 +1,1231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Remove the Google Fonts import and use the Next.js font variables instead */
+
+:root {
+  --battlefy-black: #0a0a0a;
+  --battlefy-dark: #1a0f2b; /* Updated Secondary Background (Deep Purple Highlights) */
+  --battlefy-red: #8a2be2; /* Updated Neon Purple Glow instead of Electric Blue */
+  --battlefy-gray: #b0b0b0; /* Updated to a lighter gray */
+  --battlefy-border: #2d2d2d;
+  --battlefy-white: #ffffff;
+  --battlefy-background: #141414;
+  --font-family: var(--font-roboto), sans-serif; /* Use the Next.js font variable */
+  --heading-font: var(--font-orbitron), sans-serif; /* Use the Next.js font variable */
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    background: var(--battlefy-black);
+    color: var(--battlefy-white);
+    font-family: var(--font-family);
+  }
+
+  /* Apply heading font to all headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--heading-font);
+  }
+}
+
+/* Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--battlefy-red);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.back-to-top-btn:hover {
+  transform: translateY(-5px);
+  opacity: 1;
+  background-color: #a855f7;
+}
+
+@media (max-width: 768px) {
+  .back-to-top-btn {
+    width: 40px;
+    height: 40px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* Layout styles from the provided CSS */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+.main-layout {
+  display: flex;
+}
+
+.content {
+  flex: 1;
+  padding: 24px;
+  background: var(--battlefy-background);
+}
+
+/* Tournament grid (if used on a page that needs it) */
+.tournament-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  padding: 40px 32px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .content {
+    padding: 16px 0; /* Remove left/right padding for full width */
+  }
+  .tournament-grid {
+    padding: 40px 0; /* Remove left/right padding for full width */
+  }
+}
+
+/* Layout adjustment for sidebar presence */
+.app.with-sidebar .content {
+  margin-left: 240px; /* same as sidebar width */
+}
+
+.app.full-width .content {
+  margin-left: 0;
+}
+
+/* Custom animations and effects */
+.shimmer {
+  background: linear-gradient(90deg, var(--battlefy-red) 0%, #9370db 50%, var(--battlefy-red) 100%);
+  background-size: 200% auto;
+  color: #fff;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.text-shadow {
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.text-shadow-sm {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(138, 43, 226, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(138, 43, 226, 0);
+  }
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--battlefy-red), #9370db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero Banner Styles */
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero container */
+.hero-banner {
+  position: relative;
+  height: 560px;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.4) 100%),
+    url("/connected-gamers.png") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  font-family: var(--font-family);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.hero-content {
+  z-index: 1; /* Make sure hero text stays above the background */
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-family: var(--heading-font);
+  color: white; /* Explicitly set to white */
+}
+
+/* Hero description text */
+.hero-description {
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  padding: 0 20px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* CTA Buttons */
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.cta-primary {
+  background: var(--battlefy-red);
+  padding: 16px 32px;
+  border-radius: 4px;
+  border: none;
+  color: white;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.cta-primary:hover {
+  background: #a855f7;
+  transform: scale(1.05);
+}
+
+.cta-secondary {
+  background: transparent;
+  border: 2px solid var(--battlefy-red);
+  padding: 16px 32px;
+  border-radius: 4px;
+  color: white;
+  font-weight: 600;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.cta-secondary:hover {
+  border-color: #a855f7;
+  transform: scale(1.05);
+}
+
+/* FILTER BAR at bottom */
+.hero-filter-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  height: 60px;
+  color: #fff;
+  z-index: 2;
+  font-size: 14px;
+}
+
+/* Each option column */
+.filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  gap: 6px;
+  color: white; /* Explicitly set to white */
+}
+
+.filter-option:last-child {
+  border-right: none;
+}
+
+/* Purple left side with flickering gradient */
+.select-game {
+  background: linear-gradient(45deg, #5a2ea6, #6a3fb3, #7a4fc0);
+  animation: flicker 2s infinite;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 0;
+  text-align: center;
+}
+
+/* Flicker Animation */
+@keyframes flicker {
+  0% {
+    filter: brightness(1);
+  }
+  10% {
+    filter: brightness(1.3);
+  }
+  20% {
+    filter: brightness(0.8);
+  }
+  30% {
+    filter: brightness(1.2);
+  }
+  40% {
+    filter: brightness(0.9);
+  }
+  50% {
+    filter: brightness(1);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* Dark background for middle/right */
+.region,
+.platform {
+  background: #1a1a1a;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hero-banner {
+    height: 400px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .hero-content h1 {
+    font-size: 32px;
+  }
+  .hero-description {
+    font-size: 16px;
+    margin-bottom: 30px;
+    padding: 0 15px;
+  }
+  .cta-primary,
+  .cta-secondary {
+    padding: 12px 24px;
+  }
+  .hero-filter-bar {
+    font-size: 12px;
+  }
+}
+
+/* Mobile: Force text to two lines using a pseudo-element */
+@media (max-width: 768px) {
+  .select-game {
+    color: transparent;
+    position: relative;
+  }
+  .select-game::after {
+    content: "Select Your\A Game";
+    white-space: pre-line;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-size: inherit;
+    text-align: center;
+  }
+}
+
+/* Game Selection Styles - Enhanced */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.game-selection-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  background: #0b0a11;
+  border: 2px solid var(--battlefy-red);
+  border-radius: 16px;
+  padding: 40px;
+  margin: 0 auto;
+  max-width: 1200px;
+  animation: fadeIn 1s ease-in-out;
+  font-family: var(--font-family);
+  box-shadow: 0 10px 30px -5px rgba(138, 43, 226, 0.2);
+}
+
+/* Game Images Grid */
+.game-images {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.game-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 250px;
+  max-width: 300px;
+  height: 180px;
+}
+
+.game-image-wrapper:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(138, 43, 226, 0.3);
+}
+
+.game-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.game-image-wrapper:hover .game-image {
+  transform: scale(1.1);
+}
+
+/* Game Selector */
+.game-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.prompt-container {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.prompt-text {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #8a2be2, #9370db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(138, 43, 226, 0.3);
+  font-family: var(--heading-font);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.prompt-changing {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.prompt-subtext {
+  font-size: 18px;
+  color: #b0b0b0;
+  margin-bottom: 20px;
+}
+
+.select-game-btn {
+  background: linear-gradient(45deg, #8a2be2, #9370db);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 16px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  overflow: hidden;
+  font-size: 18px;
+  box-shadow: 0 8px 15px rgba(138, 43, 226, 0.3);
+}
+
+.select-game-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.5s ease;
+}
+
+.select-game-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(138, 43, 226, 0.4);
+}
+
+.select-game-btn:hover::before {
+  left: 100%;
+}
+
+.dropdown-icon {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.select-game-btn:hover .dropdown-icon {
+  transform: translateY(3px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .game-selection-container {
+    padding: 30px 20px;
+    gap: 30px;
+  }
+
+  .game-images {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .game-image-wrapper {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .prompt-text {
+    font-size: 28px;
+  }
+
+  .prompt-subtext {
+    font-size: 16px;
+  }
+
+  .select-game-btn {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+}
+
+/* Tournament Slider Styles */
+/* Container for everything */
+.tournament-slider-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #141414; /* Changed from #0B0A11 to #141414 */
+  padding: 16px;
+  font-family: var(--font-family);
+  border-radius: 20px;
+}
+
+/* Main large card: image on the left, info card on the right */
+.featured-card {
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* Left side ~3x width of right side */
+  background: #1a1a1a;
+  border-radius: 15px;
+  overflow: hidden; /* So the image & card edges line up cleanly */
+}
+
+/* Left side: big hero image */
+.featured-image {
+  position: relative;
+  overflow: hidden;
+}
+.featured-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Crop to fill area */
+}
+
+/* Right side: info card */
+.featured-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  color: #fff;
+}
+
+/* Featured title and meta */
+.featured-title {
+  font-size: 22px;
+  margin: 0;
+  font-family: var(--heading-font);
+}
+.featured-meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--battlefy-gray);
+}
+
+/* "Play" button */
+.featured-button {
+  margin-top: 8px;
+  background: var(--battlefy-red);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.featured-button:hover {
+  background: #a855f7;
+  transform: scale(1.05);
+}
+
+/* Small cards row below the large card */
+.small-cards-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  background: #141414; /* Ensure this matches the container */
+}
+
+/* Each small card */
+.small-card {
+  width: 120px;
+  height: 60px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #222;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.small-card:hover {
+  transform: scale(1.03);
+}
+.small-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+/* Highlight the middle card with a purple border */
+.small-card.selected img {
+  border-color: var(--battlefy-red);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .featured-card {
+    grid-template-columns: 1fr;
+  }
+  .featured-info {
+    padding: 16px;
+  }
+  .featured-title {
+    font-size: 20px;
+  }
+  .featured-button {
+    padding: 10px 20px;
+  }
+  .small-card {
+    width: 100px;
+    height: 50px;
+  }
+}
+
+/* Footer styles from the provided CSS */
+.battlefy-footer {
+  background: var(--battlefy-dark);
+  padding: 40px 32px;
+  color: var(--battlefy-gray);
+  font-family: var(--font-family);
+  position: relative;
+  z-index: 1;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Esports Potential Section */
+.esports-potential-section {
+  background: linear-gradient(90deg, #0a0a0f 0%, #1a0f2b 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 60px 20px;
+  font-family: var(--font-family);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.headline {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-family: var(--heading-font);
+}
+
+.subheadline {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-family: var(--heading-font);
+}
+
+/* Only bottom and right borders for "THAT'S WHERE WE COME IN" */
+.highlighted-line {
+  display: inline-block;
+  padding: 8px 12px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #8a2be2;
+  border-right: 2px solid #8a2be2;
+}
+
+.description {
+  max-width: 700px;
+  margin: 0 auto 32px auto;
+  line-height: 1.5;
+  font-size: 16px;
+  color: #b0b0b0;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button {
+  border: none;
+  border-bottom: 2px solid #8a2be2;
+  border-right: 2px solid #8a2be2;
+  background: transparent;
+  color: #8a2be2;
+  padding: 12px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.cta-button:hover {
+  background: #a855f7;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* Mobile Responsiveness for Esports Potential Section */
+@media (max-width: 768px) {
+  .headline {
+    font-size: 24px;
+  }
+  .subheadline {
+    font-size: 20px;
+  }
+  .cta-button {
+    padding: 10px 20px;
+  }
+}
+
+/* Featured Programs Section Styles */
+.featured-programs-section {
+  /* Updated gradient background with Primary Background (#0A0A0F) and Neon Purple Glow (#8A2BE2) */
+  background: linear-gradient(180deg, #0a0a0f 0%, #8a2be2 50%, #0a0a0f 100%);
+  padding: 40px 20px;
+  text-align: center;
+  color: #ffffff;
+  font-family: var(--font-family);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.featured-heading {
+  font-size: 22px; /* reduced from 24px for better balance */
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-family: var(--heading-font);
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Each card container */
+.program-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  /* Updated box-shadow with a subtle neon glow */
+  box-shadow: 0 0 8px rgba(138, 43, 226, 0.5);
+  cursor: pointer;
+  background: #1a0f2b; /* Secondary Background: Deep Purple Highlights */
+  height: 100%;
+}
+
+.program-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+/* The overlay that appears on hover */
+.hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 8px;
+}
+
+/* Show overlay on hover */
+.program-card:hover .hover-overlay {
+  opacity: 1;
+}
+
+/* "View Portal" button */
+.view-portal-button {
+  background: #8a2be2; /* Updated to Neon Purple Glow */
+  border: none;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.view-portal-button:hover {
+  background: #a855f7; /* Slightly brighter neon accent on hover */
+  transform: scale(1.05);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .featured-heading {
+    font-size: 20px;
+  }
+  .programs-grid {
+    grid-template-columns: 1fr;
+  }
+  .view-portal-button {
+    padding: 10px 20px;
+  }
+}
+
+/* Social Links Section */
+.social-links-section {
+  background: var(--battlefy-dark); /* Uses updated secondary background (#1A0F2B) */
+  color: var(--battlefy-white);
+  text-align: center;
+  padding: 60px 20px;
+  font-family: var(--font-family);
+}
+
+.social-links-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--battlefy-red);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-family: var(--heading-font);
+}
+
+.social-links-subtitle {
+  font-size: 16px;
+  color: var(--battlefy-gray);
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--font-family);
+}
+
+.social-links-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.social-link-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: rgba(30, 20, 60, 0.5);
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: var(--battlefy-white);
+}
+
+.social-link-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px -10px rgba(138, 43, 226, 0.4);
+  background: rgba(40, 30, 70, 0.7);
+}
+
+.social-icon-large {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--battlefy-red);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-link-item:hover .social-icon-large {
+  transform: scale(1.1);
+  color: #d8b4fe;
+}
+
+.social-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+  .social-links-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .social-links-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .social-links-title {
+    font-size: 24px;
+  }
+
+  .social-links-subtitle {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .social-icon-large {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-links-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Add these styles to your globals.css file */
+
+/* Champion Section Styles */
+.champion-section {
+  background-color: #000000;
+  padding: 5rem 1rem;
+  text-align: center;
+}
+
+.champion-title {
+  color: #ffd700;
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-family: var(--heading-font);
+}
+
+.champion-subtitle {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.champion-button {
+  background-color: #ffd700;
+  color: #000000;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 1rem 3rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.champion-button:hover {
+  background-color: #f0c800;
+}
+
+@media (max-width: 768px) {
+  .champion-title {
+    font-size: 3rem;
+  }
+
+  .champion-subtitle {
+    font-size: 1.25rem;
+  }
+}
+
+/* Infinite Slider Animations */
+@keyframes scroll-left {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes scroll-right {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes scroll-left-slow {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 60s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 80s linear infinite;
+}
+
+.animate-scroll-left-slow {
+  animation: scroll-left-slow 100s linear infinite;
+}
+
+/* Enhanced infinite slider styles */
+.animate-scroll-left:hover,
+.animate-scroll-right:hover,
+.animate-scroll-left-slow:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth fade edges for infinite slider */
+.infinite-slider-mask {
+  position: relative;
+  overflow: hidden;
+}
+
+.infinite-slider-mask::before,
+.infinite-slider-mask::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 50px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.infinite-slider-mask::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(11, 10, 17, 1), transparent);
+}
+
+.infinite-slider-mask::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(11, 10, 17, 1), transparent);
+}
+
+/* Force sidebar to truly collapse to zero width */
+.group[data-state="collapsed"] .duration-200.relative.h-svh {
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Hide the sidebar placeholder completely when collapsed */
+.group[data-state="collapsed"][data-collapsible="offcanvas"] > div:first-child {
+  width: 0 !important;
+  display: none !important;
+}
+
+/* Ensure the sidebar wrapper takes full width when collapsed */
+.group[data-state="collapsed"] ~ main,
+.group[data-state="collapsed"] ~ .sidebar-inset {
+  margin-left: 0 !important;
+  width: 100% !important;
+}
+
+/* Additional fix for SidebarInset component */
+.group-data-[state=collapsed]:w-0 {
+  width: 0 !important;
+}
+
+/* Force full width for main content when sidebar is collapsed */
+main[class*="peer-data-[state=collapsed]"] {
+  margin-left: 0 !important;
+  width: 100% !important;
+}

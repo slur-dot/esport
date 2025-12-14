@@ -1,0 +1,84 @@
+{
+    "nav": {
+        "home": "首页",
+        "tournaments": "锦标赛",
+        "community": "社区",
+        "live": "直播",
+        "store": "商店",
+        "support": "支持",
+        "profile": "个人资料",
+        "games": "游戏",
+        "trending": "热门",
+        "more": "更多",
+        "login": "登录",
+        "signup": "注册",
+        "logout": "退出登录",
+        "dashboard": "控制面板",
+        "additionalOptions": "更多选项"
+    },
+    "hero": {
+        "title": "参加电子竞技锦标赛",
+        "description": "欢迎来到EsportGate，竞技游戏爱好者的首选目的地。加入数千名玩家，参与英雄联盟、Valorant、CS:GO、堡垒之夜等热门游戏的日常锦标赛。无论您是想测试自己技能的休闲玩家，还是寻求获奖机会的专业选手，我们的平台都能为各种水平的玩家提供完美的竞技场。",
+        "findTournament": "查找锦标赛",
+        "createTournament": "创建锦标赛",
+        "selectGame": "选择您的游戏",
+        "global": "全球",
+        "anyPlatform": "任意平台"
+    },
+    "champion": {
+        "title": "你就是冠军",
+        "subtitle": "加入战场，铸就传奇。",
+        "joinButton": "加入锦标赛"
+    },
+    "gameSelection": {
+        "promptSubtext": "选择一款游戏开始查找锦标赛。",
+        "selectGame": "选择游戏"
+    },
+    "footer": {
+        "tagline": "终极游戏平台",
+        "description": "领先的电子竞技锦标赛、直播、社区建设和竞技游戏平台。",
+        "quickLinks": "快速链接",
+        "company": "公司",
+        "stayUpdated": "保持更新",
+        "newsletterText": "订阅我们的新闻通讯，获取最新的锦标赛和活动更新。",
+        "emailPlaceholder": "您的电子邮箱",
+        "subscribe": "订阅",
+        "email": "contact@esportgate.com",
+        "support": "24/7 全天候支持: 1-800-ESPORTS",
+        "copyright": "© 2025 EsportGate。保留所有权利。",
+        "termsOfService": "服务条款",
+        "privacyPolicy": "隐私政策",
+        "cookiePolicy": "Cookie政策",
+        "accessibility": "无障碍",
+        "doNotSell": "不要出售我的个人信息",
+        "links": {
+            "home": "首页",
+            "tournaments": "锦标赛",
+            "streaming": "直播",
+            "community": "社区",
+            "store": "商店",
+            "support": "支持",
+            "aboutUs": "关于我们",
+            "ourTeam": "我们的团队",
+            "careers": "招聘",
+            "pressKit": "新闻资料",
+            "partners": "合作伙伴",
+            "contactUs": "联系我们"
+        }
+    },
+    "language": {
+        "changeLanguage": "更改语言",
+        "selectLanguage": "选择语言"
+    },
+    "common": {
+        "loading": "加载中...",
+        "error": "发生错误",
+        "retry": "重试",
+        "cancel": "取消",
+        "save": "保存",
+        "submit": "提交",
+        "back": "返回",
+        "next": "下一步",
+        "close": "关闭"
+    }
+}
